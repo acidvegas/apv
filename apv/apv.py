@@ -7,9 +7,9 @@ import json
 import logging
 import logging.handlers
 import os
+import shutil
 import socket
 import sys
-import syslog
 
 
 class LogColors:
@@ -114,7 +114,7 @@ class GZipRotatingFileHandler(logging.handlers.RotatingFileHandler):
 
     def rotate(self, source: str, dest: str):
         with open(source, 'rb') as src, gzip.open(dest, 'wb') as dst:
-            dst.write(src.read())
+            shutil.copyfileobj(src, dst, length=65536)
 
 
 class LoggerSetup:
